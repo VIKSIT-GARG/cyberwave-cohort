@@ -231,6 +231,10 @@ class Workcell:
         in_bin = any(abs(x - b[0]) < BIN_HALF and abs(y - b[1]) < BIN_HALF for b in BINS.values())
         self.jaw(0.34 if in_bin else OPEN, 1.5, 0.15)
         q_hi, e1 = self._offset_solve((gx, gy, (0.060 if in_bin else 0.075) + z0), jaw_yaw, off, 0.02 if in_bin else 0.1)
+        if e1 > 0.004:  # high up, for example on top of an obstacle: come in lower and let the wrist tilt
+            turns = (0,) if long else (0, np.pi / 2)
+            q_hi, e1 = min((self._offset_solve((gx, gy, h + z0), jaw_yaw + t, off, 0.004)
+                            for h in (0.045, 0.033) for t in turns), key=lambda r: r[1])
         if e1 > 0.004:
             phase("idle")
             return {"reached": False}

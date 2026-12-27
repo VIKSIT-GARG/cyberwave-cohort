@@ -7,7 +7,7 @@ from scipy import ndimage
 
 from .world import BAR, BINS, COLORS, CUBE, OBSTACLE_RGB
 
-OBSTACLE_TOP = 0.070
+OBSTACLE_TOP = 0.045
 W, H = 640, 480
 CAM, FOVY = np.array([0.17, 0.0, 0.80]), 46.0
 F = H / 2 / np.tan(np.radians(FOVY / 2))
@@ -52,7 +52,7 @@ def detect(img: np.ndarray) -> dict:
         if sizes[k - 1] < 60:
             continue
         v, u = np.nonzero(lab == k)
-        top = 0.070 if name == "obstacle" else 0.025
+        top = OBSTACLE_TOP if name == "obstacle" else 0.025
         x, y = _to_table(u, v, top)
         pts = np.stack([x, y], axis=1)
         yaw, a, b, c = _min_rect(pts)
@@ -63,7 +63,7 @@ def detect(img: np.ndarray) -> dict:
     for name, d in out.items():
         if not o or name == "obstacle":
             continue
-        k = (CAM[2] - 0.095) / (CAM[2] - 0.025)  # if it sits on top, it is closer to the camera
+        k = (CAM[2] - 0.070) / (CAM[2] - 0.025)  # if it sits on top, it is closer to the camera
         x, y = CAM[0] + (d["x"] - CAM[0]) * k, CAM[1] + (d["y"] - CAM[1]) * k
         if np.hypot(x - o["x"], y - o["y"]) < 0.030:
             d["x"], d["y"] = x, y

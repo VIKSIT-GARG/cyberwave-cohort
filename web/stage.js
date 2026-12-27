@@ -90,7 +90,7 @@ export class Stage {
       items: Object.fromEntries(NAMES.map((c) => [c, this.inst(box, std(ITEM[c]), n, !ghost)])),
       table: this.inst(box, new THREE.MeshStandardMaterial({ color: ghost ? "#ffffff" : "#e9edec", roughness: 0.95 }), n, !ghost),
       bins: this.inst(box, std(ghost ? "#b9c9ea" : "#8fa0a6"), n * 10, !ghost),
-      obst: this.inst(new THREE.CylinderGeometry(0.021, 0.021, 0.068, 24).rotateX(Math.PI / 2), std("#b833b8"), n, !ghost),
+      obst: this.inst(new THREE.CylinderGeometry(0.021, 0.021, 0.043, 24).rotateX(Math.PI / 2), std("#b833b8"), n, !ghost),
     };
     return s;
   }
@@ -120,7 +120,7 @@ export class Stage {
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) s.bins.setMatrixAt(k++, at(bx + dx * 0.055, by + dy * 0.055, 0.0175, dx ? 0.004 : 0.114, dx ? 0.114 : 0.004, 0.035));
     }
     const o = this.ep.obstacle;
-    s.obst.setMatrixAt(i, o ? M().makeTranslation(x + BINS[o[0]][0] + o[1], y + BINS[o[0]][1] + o[2], 0.036).scale(new THREE.Vector3(scale || 1e-6, scale || 1e-6, scale || 1e-6)) : M().makeScale(0, 0, 0));
+    s.obst.setMatrixAt(i, o ? M().makeTranslation(x + BINS[o[0]][0] + o[1], y + BINS[o[0]][1] + o[2], 0.0235).scale(new THREE.Vector3(scale || 1e-6, scale || 1e-6, scale || 1e-6)) : M().makeScale(0, 0, 0));
     for (const m of [s.table, s.bins, s.obst]) m.instanceMatrix.needsUpdate = true;
   }
 

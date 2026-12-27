@@ -35,7 +35,7 @@
       <li><b>Notice.</b> A 26 KB network watches the motor signals 50 times a second and stops the arm when the grip fails. The camera checks the result.</li>
       <li><b>Understand.</b> A vision-language model looks at before and after pictures, names the likely cause and suggests four fixes.</li>
       <li><b>Rehearse.</b> The digital twin first checks whether that cause really recreates the failure. Then it practises every fix in six imagined worlds, and adds its own variations if none is convincing.</li>
-      <li><b>Correct.</b> The robot performs the fix that worked most often. If the best one fails in more than half of the rehearsals, it asks a person.</li>
+      <li><b>Correct.</b> The robot performs the fix that worked most often. If even the best one works in fewer than a third of the rehearsals, it asks a person.</li>
     </ol>
     <h2>What is and is not real here</h2>
     <p>No physical robot was used. The “real” robot is a separate MuJoCo simulation whose friction, balance point and item strength are hidden from the twin. The twin sees only what the camera and motors report, and guesses the rest. Replays play recorded runs, unedited, with rehearsals sped up 2.4 times.</p>

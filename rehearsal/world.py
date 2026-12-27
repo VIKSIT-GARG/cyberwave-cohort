@@ -125,8 +125,8 @@ def build_model(spec: WorldSpec) -> mujoco.MjModel:
                        pos=[bx + dx * BIN_HALF, by + dy * BIN_HALF, BIN_H / 2], rgba=rgba, **solid)
     if spec.obstacle:
         b, dx, dy = spec.obstacle
-        w.add_geom(name="obstacle", type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.021, 0.034, 0],
-                   pos=[BINS[b][0] + dx, BINS[b][1] + dy, 0.036], rgba=[*OBSTACLE_RGB, 1], **solid)
+        w.add_geom(name="obstacle", type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.021, 0.0215, 0],
+                   pos=[BINS[b][0] + dx, BINS[b][1] + dy, 0.0235], rgba=[*OBSTACLE_RGB, 1], **solid)
 
     for it in spec.items:
         hx, hy, hz = it.half

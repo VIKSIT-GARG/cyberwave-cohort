@@ -51,7 +51,8 @@ def sample(seed: int, cause: str | None) -> Scenario:
         d = r.uniform(0.022, 0.034)
         s.nudge = (float(d * np.cos(a)), float(d * np.sin(a)))
     elif cause == "blocked":
-        s.spec.obstacle = (bin_, float(r.uniform(-0.016, 0.016)), float(r.uniform(-0.016, 0.016)))
+        d, side = r.uniform(0.010, 0.018), int(r.integers(4)) * np.pi / 2  # off to one side, so a gap is left
+        s.spec.obstacle = (bin_, float(d * np.cos(side)), float(d * np.sin(side)))
     elif cause == "wrong_item":
         s.confused_with = items[int(r.integers(1, 3))].color
     return s

@@ -16,7 +16,7 @@ from .world import COLORS
 METHODS = ["none", "retry", "vlm", "random+twin", "rehearsal"]
 PLACE = {"table": "on the table", "on top of the obstacle": "on top of the obstacle"}
 GOOD_ENOUGH = 0.8  # below this, the twin looks for better fixes on its own
-ASK_BELOW = 0.5  # if the best fix works in fewer than half the rehearsals, ask a person
+ASK_BELOW = 0.3  # if even the best fix fails in most rehearsals, ask a person
 
 
 def seen_goal(seen, s: Scenario) -> bool:

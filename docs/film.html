@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rehearsal film</title><link rel="stylesheet" href="site.css">
+<style>
+body { overflow: hidden; background: var(--bench); font-size: 26px; }
+.stage { height: 100vh; }
+.side { left: 64px; top: 60px; width: 27%; }
+#say h2 { font-size: 46px; } #say p { font-size: 26px; -webkit-line-clamp: 7; } #say li { font-size: 24px; }
+#labels span { font-size: 21px; width: 11rem; margin-left: -5.5rem; } #labels b { font-size: 34px; }
+#steps { position: absolute; left: 64px; bottom: 48px; display: flex; gap: 34px; font-size: 28px; color: #7d9097; }
+#steps b { color: var(--ink); font-weight: 700; border-bottom: 5px solid var(--yellow); }
+#steps span { border-bottom: 5px solid transparent; }
+#rate { position: absolute; right: 48px; bottom: 48px; font-size: 22px; color: var(--soft); }
+#card { position: absolute; inset: 0; background: var(--bench); padding: 110px 130px; }
+#card h1 { font-size: 118px; line-height: .98; max-width: 14em; } #card h2 { font-size: 62px; line-height: 1.08; letter-spacing: -.025em; margin: 0 0 40px; max-width: 22em; }
+#card p { font-size: 38px; line-height: 1.35; max-width: 32em; margin: 0 0 22px; }
+#card img { position: absolute; right: 100px; top: 120px; height: 780px; border-radius: 6px; }
+#card table { font-size: 36px; width: auto; } #card td, #card th { padding: 18px 44px 18px 0; } #card thead th { font-size: 28px; }
+#card .meter { width: 620px; height: 30px; } #card .meter u { top: 13px; height: 4px; }
+</style></head>
+<body><section class="stage"><canvas id="view"></canvas><div id="labels"></div><div class="side"><aside id="say"></aside></div>
+<div id="steps"></div><div id="rate"></div><div id="card" hidden></div></section><script src="film.js"></script></body></html>

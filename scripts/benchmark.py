@@ -16,7 +16,7 @@ from rehearsal.agent import METHODS, run  # noqa: E402
 from rehearsal.scenarios import CAUSES, sample  # noqa: E402
 from rehearsal.vlm import VLM  # noqa: E402
 
-FIRST_SEED = 2000  # seeds below this, and 5000+, were used during development
+FIRST_SEED = 3000  # other seeds were used during development
 
 
 def wilson(k, n, z=1.96):
