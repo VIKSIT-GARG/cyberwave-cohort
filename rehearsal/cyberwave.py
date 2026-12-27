@@ -163,3 +163,13 @@ class Mirror:
         for f in self.busy:
             f.result()
         self.pool.shutdown()
+
+
+def alert(name, text, environment, twin, severity="warning") -> str:
+    """Raise an alert on the twin, so a person sees it in Cyberwave. Returns its id."""
+    return api("/alerts", {"name": name, "description": text, "severity": severity, "alert_type": "rehearsal",
+                           "environment_uuid": environment, "twin_uuid": twin})["uuid"]
+
+
+def resolve(alert_id):
+    api(f"/alerts/{alert_id}/resolve", {}, "POST")

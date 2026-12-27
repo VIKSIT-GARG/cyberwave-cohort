@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal: a robot that practises its fix first</title>
+<meta name="description" content="Watch an SO-101 arm notice a mistake, practise several fixes in digital twins, then correct itself.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="3D replay">
+    <canvas id="view" tabindex="0" aria-label="3D view of the robot. Drag to look around."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div class="side">
+      <header>
+        <h1>Rehearsal</h1>
+        <p>A robot arm that practises its fix in a digital twin before trying it for real.</p>
+      </header>
+      <aside id="say" aria-live="polite"></aside>
+    </div>
+    <div class="deck">
+      <div class="pick" id="pick" role="group" aria-label="Choose a failure"></div>
+      <div class="play">
+        <button id="toggle" type="button">Pause</button>
+        <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Position in the replay" aria-valuemin="0"></div>
+      </div>
+    </div>
+  </section>
+  <section class="read" id="results"></section>
+  <section class="read" id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Act.</b> The arm finds each item with an overhead camera and picks it the ordinary way.</li>
+      <li><b>Notice.</b> A 26 KB network watches the motor signals 50 times a second and stops the arm when the grip fails. The camera checks the result.</li>
+      <li><b>Understand.</b> A vision-language model looks at before and after pictures, names the likely cause and suggests four fixes.</li>
+      <li><b>Rehearse.</b> The digital twin first checks whether that cause really recreates the failure. Then it practises every fix in six imagined worlds, and adds its own variations if none is convincing.</li>
+      <li><b>Correct.</b> The robot performs the fix that worked most often. If the best one fails in more than half of the rehearsals, it asks a person.</li>
+    </ol>
+    <h2>What is and is not real here</h2>
+    <p>No physical robot was used. The “real” robot is a separate MuJoCo simulation whose friction, balance point and item strength are hidden from the twin. The twin sees only what the camera and motors report, and guesses the rest. Replays play recorded runs, unedited, with rehearsals sped up 2.4 times.</p>
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

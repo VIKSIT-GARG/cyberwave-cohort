@@ -1,0 +1,8 @@
+{
+  "name": "rehearsal-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild site.js film.js --bundle --minify --outdir=../docs && cp index.src.html ../docs/index.html && cp site.css ../docs/site.css" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

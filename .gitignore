@@ -4,3 +4,5 @@ __pycache__/
 .env
 models/*.gguf
 runs/
+node_modules/
+.cyberwave.json
