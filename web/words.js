@@ -3,7 +3,7 @@ export const CAUSE = { slippery: "slipping grip", unbalanced: "unbalanced item",
 export const STEP = { act: "Act", notice: "Notice", understand: "Understand", rehearse: "Rehearse", choose: "Rehearse", correct: "Correct", done: "Correct" };
 const AL = { "-16": "grasp nearer one end", 16: "grasp nearer the other end" };
 export function fixText(f, short) {
-  const p = [`${f.grip} grip`, f.speed];
+  const p = [`${f.grip} grip`, `${f.speed} speed`];
   if (f.along_mm) p.push(short ? "off-centre" : AL[f.along_mm]);
   if (f.spot !== "centre") p.push(`drop at ${f.spot}`);
   if (f.remove_first !== "none") p.push(`take ${f.remove_first} out first`);

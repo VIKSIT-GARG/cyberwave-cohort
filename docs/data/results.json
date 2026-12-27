@@ -1,0 +1,204 @@
+{
+ "headline": "Results so far, from 25 of 75 failures",
+ "summary": "Every way of recovering faced exactly the same failures. The comparison is still running, so these numbers will change.",
+ "note": "The thin line on each bar is the 95% confidence interval.",
+ "scenarios": 25,
+ "errors": 0,
+ "methods": {
+  "none": {
+   "success": 0,
+   "n": 25,
+   "ci": [
+    0,
+    0.13319649395317873
+   ],
+   "by_cause": {
+    "slippery": [
+     0,
+     5
+    ],
+    "unbalanced": [
+     0,
+     5
+    ],
+    "moved": [
+     0,
+     5
+    ],
+    "blocked": [
+     0,
+     6
+    ],
+    "wrong_item": [
+     0,
+     4
+    ]
+   },
+   "damaged": 0,
+   "asked_human": 0,
+   "fixes_tried": 0,
+   "wrongly_believes_done": 0
+  },
+  "retry": {
+   "success": 5,
+   "n": 25,
+   "ci": [
+    0.08860454100652487,
+    0.3913133553653824
+   ],
+   "by_cause": {
+    "slippery": [
+     0,
+     5
+    ],
+    "unbalanced": [
+     0,
+     5
+    ],
+    "moved": [
+     4,
+     5
+    ],
+    "blocked": [
+     1,
+     6
+    ],
+    "wrong_item": [
+     0,
+     4
+    ]
+   },
+   "damaged": 0,
+   "asked_human": 0,
+   "fixes_tried": 44,
+   "wrongly_believes_done": 3
+  },
+  "vlm": {
+   "success": 15,
+   "n": 25,
+   "ci": [
+    0.40739127785127344,
+    0.7659694233580909
+   ],
+   "by_cause": {
+    "slippery": [
+     3,
+     5
+    ],
+    "unbalanced": [
+     5,
+     5
+    ],
+    "moved": [
+     4,
+     5
+    ],
+    "blocked": [
+     3,
+     6
+    ],
+    "wrong_item": [
+     0,
+     4
+    ]
+   },
+   "damaged": 3,
+   "asked_human": 0,
+   "fixes_tried": 34,
+   "wrongly_believes_done": 5
+  },
+  "random+twin": {
+   "success": 20,
+   "n": 25,
+   "ci": [
+    0.6086866446346177,
+    0.9113954589934752
+   ],
+   "by_cause": {
+    "slippery": [
+     4,
+     5
+    ],
+    "unbalanced": [
+     5,
+     5
+    ],
+    "moved": [
+     4,
+     5
+    ],
+    "blocked": [
+     3,
+     6
+    ],
+    "wrong_item": [
+     4,
+     4
+    ]
+   },
+   "damaged": 2,
+   "asked_human": 0,
+   "fixes_tried": 30,
+   "wrongly_believes_done": 3
+  },
+  "rehearsal": {
+   "success": 22,
+   "n": 25,
+   "ci": [
+    0.7004380781662651,
+    0.9583325864293191
+   ],
+   "by_cause": {
+    "slippery": [
+     4,
+     5
+    ],
+    "unbalanced": [
+     5,
+     5
+    ],
+    "moved": [
+     4,
+     5
+    ],
+    "blocked": [
+     5,
+     6
+    ],
+    "wrong_item": [
+     4,
+     4
+    ]
+   },
+   "damaged": 1,
+   "asked_human": 1,
+   "fixes_tried": 28,
+   "wrongly_believes_done": 1
+  }
+ },
+ "diagnosis": {
+  "right": 15,
+  "n": 25,
+  "confusion": {
+   "moved": {
+    "moved": 5
+   },
+   "slippery": {
+    "slippery": 4,
+    "moved": 1
+   },
+   "blocked": {
+    "blocked": 4,
+    "moved": 2
+   },
+   "unbalanced": {
+    "moved": 4,
+    "slippery": 1
+   },
+   "wrong_item": {
+    "wrong_item": 2,
+    "moved": 2
+   }
+  }
+ }
+}

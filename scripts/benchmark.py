@@ -88,7 +88,7 @@ def summarise(path):
         s["methods"][m] = {"success": k, "n": n, "ci": wilson(k, n),
                            "by_cause": {c: [sum(r["success"] for r in mr if r["cause"] == c),
                                             sum(r["cause"] == c for r in mr)] for c in CAUSES},
-                           "damaged": sum(r["damaged"] for r in mr), "asked_human": sum(r["asked_human"] for r in mr),
+                           "damaged": int(sum(r["damaged"] for r in mr)), "asked_human": sum(r["asked_human"] for r in mr),
                            "fixes_tried": sum(len([x for x in r["rounds"] if "fix" in x]) for r in mr),
                            "wrongly_believes_done": sum(r["believes_done"] and not r["success"] for r in mr)}
     v = {(r["cause"], r["seed"]): r for r in rows if r["method"] == "rehearsal"}
@@ -123,5 +123,12 @@ if __name__ == "__main__":
     r.add_argument("--out", default="results/run.jsonl")
     t = sub.add_parser("table")
     t.add_argument("path")
+    e = sub.add_parser("export", help="write the numbers the web page shows")
+    e.add_argument("path")
     a = ap.parse_args()
-    go(a) if a.cmd == "run" else table(a.path)
+    if a.cmd == "export":
+        page = Path(__file__).parents[1] / "docs" / "data" / "results.json"
+        words = {k: v for k, v in json.loads(page.read_text()).items() if k in ("headline", "summary", "note")} if page.exists() else {}
+        page.write_text(json.dumps(words | summarise(a.path), indent=1, default=float))
+    else:
+        go(a) if a.cmd == "run" else table(a.path)

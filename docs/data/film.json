@@ -1,1 +1,66 @@
-{"scenes":[{"title":"Rehearsal","p":["x"],"seconds":4},{"episode":"moved-2000.json"}]}
+{
+ "scenes": [
+  {
+   "title": "Rehearsal",
+   "p": [
+    "When a robot makes a mistake, trying again blindly can fail the same way, or break something.",
+    "This one practises its fix in digital twins first."
+   ],
+   "seconds": 7,
+   "img": "img/rehearse.jpg"
+  },
+  {
+   "episode": "blocked-3002.json",
+   "understand": 1.2
+  },
+  {
+   "h": "The vision model's first idea failed every rehearsal. So the robot never tried it for real.",
+   "p": [
+    "Next: a slippery item, where none of the model's ideas is good enough."
+   ],
+   "seconds": 6.5
+  },
+  {
+   "episode": "slippery-3003.json",
+   "understand": 1.6
+  },
+  {
+   "h": "The twin found that fix by itself.",
+   "p": [
+    "Next: an item with its weight at one end, which the vision model gets wrong."
+   ],
+   "seconds": 6
+  },
+  {
+   "episode": "unbalanced-3000.json",
+   "understand": 1.4
+  },
+  {
+   "h": "It is connected to Cyberwave",
+   "img": "img/cyberwave.jpg",
+   "p": [
+    "The same arm and items live in a Cyberwave environment.",
+    "The robot's joints are mirrored there live over plain HTTPS.",
+    "A failure raises an alert. Recovering clears it.",
+    "Cyberwave's arm matches the simulated one to within 1.5 mm."
+   ],
+   "seconds": 11
+  },
+  {
+   "h": "RESULTS",
+   "results": true,
+   "p": [
+    "NOTE"
+   ],
+   "seconds": 13
+  },
+  {
+   "h": "What this is, and is not",
+   "p": [
+    "No physical robot was used. The real robot here is a separate simulation whose friction, balance and item strength are hidden from the twin.",
+    "Code, data and an interactive replay: github.com/VIKSIT-GARG/cyberwave-cohort"
+   ],
+   "seconds": 9
+  }
+ ]
+}
