@@ -92,6 +92,8 @@ def setup(workspace: str, spec, name="Rehearsal") -> dict:
     for it in spec.items:
         ops.append(_box(f"item-{it.color}", [2 * h for h in it.half], (*it.xy, it.half[2]), hexcolor(COLORS[it.color]),
                         it.yaw, fixed=False))
+    for i, op in enumerate(ops[1:]):  # Cyberwave floats ids above the objects, so keep them very short
+        op["id"] = op["name"] = f"{i + 1}."
     m.call("cw_edit_environment", environment_slug=env["slug"], operations=ops, render_preview=False)
     return {"environment": env["uuid"], "slug": env["slug"], "twin": arm_in(env["uuid"])}
 

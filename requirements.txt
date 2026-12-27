@@ -1,0 +1,9 @@
+mujoco==4.2.0
+numpy>=2.0
+pillow>=11
+onnxruntime>=1.20
+pytest>=8
+# only for retraining the reflex and exporting the web model
+scikit-learn>=1.5
+onnx>=1.17
+fast-simplification>=0.1.9
