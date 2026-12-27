@@ -47,12 +47,12 @@
    "seconds": 11
   },
   {
-   "h": "RESULTS",
+   "h": "Rehearsing nearly halves the wrong moves on the real robot",
    "results": true,
    "p": [
-    "NOTE"
+    "Same 75 failures for every row, up to two tries each. It recovers about as often as the best alternatives, with fewer mistakes along the way."
    ],
-   "seconds": 13
+   "seconds": 15
   },
   {
    "h": "What this is, and is not",

@@ -1,4 +1,4 @@
-"""Compare five ways of recovering on identical failures. Resumable: finished runs are skipped.
+"""Compare six ways of recovering on identical failures. Resumable: finished runs are skipped.
 
   python scripts/benchmark.py run --per-cause 20 --backend cyberwave --out results/cyberwave.jsonl
   python scripts/benchmark.py table results/cyberwave.jsonl
@@ -89,7 +89,7 @@ def summarise(path):
                            "by_cause": {c: [sum(r["success"] for r in mr if r["cause"] == c),
                                             sum(r["cause"] == c for r in mr)] for c in CAUSES},
                            "damaged": int(sum(r["damaged"] for r in mr)), "asked_human": sum(r["asked_human"] for r in mr),
-                           "fixes_tried": sum(len([x for x in r["rounds"] if "fix" in x]) for r in mr),
+                           "failed_fixes": sum(len([x for x in r["rounds"] if x.get("fix")]) - bool(r["success"]) for r in mr),
                            "wrongly_believes_done": sum(r["believes_done"] and not r["success"] for r in mr)}
     v = {(r["cause"], r["seed"]): r for r in rows if r["method"] == "rehearsal"}
     d = [(c, r["rounds"][0]["vlm"]["cause"]) for (c, _), r in v.items() if r["rounds"] and "vlm" in r["rounds"][0]]
@@ -103,12 +103,12 @@ def summarise(path):
 def table(path):
     s = summarise(path)
     print(f"{s['scenarios']} failures, errors {s['errors']}\n")
-    print("| Method | Recovered | 95% interval | " + " | ".join(CAUSES) + " | Items damaged | Asked a human |")
-    print("|---" * (5 + len(CAUSES)) + "|")
+    print("| Method | Recovered | 95% interval | " + " | ".join(CAUSES) + " | Failed fixes on the robot | Items damaged | Asked a person |")
+    print("|---" * (6 + len(CAUSES)) + "|")
     for m, r in s["methods"].items():
         lo, hi = r["ci"]
         print(f"| {m} | {r['success']}/{r['n']} ({r['success'] / max(1, r['n']):.0%}) | {lo:.0%} to {hi:.0%} | "
-              + " | ".join(f"{a}/{b}" for a, b in r["by_cause"].values()) + f" | {r['damaged']} | {r['asked_human']} |")
+              + " | ".join(f"{a}/{b}" for a, b in r["by_cause"].values()) + f" | {r['failed_fixes']} | {r['damaged']} | {r['asked_human']} |")
     print("\nVLM diagnosis right on the first look:", s["diagnosis"])
 
 

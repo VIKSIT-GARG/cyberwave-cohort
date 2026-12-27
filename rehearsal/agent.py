@@ -13,7 +13,7 @@ from .twin import check_diagnosis, goal_met, rehearse, run_steps, steps, variant
 from .vlm import ALONG, CASE, GRIP, SPEED, SPOT, panel
 from .world import COLORS
 
-METHODS = ["none", "retry", "vlm", "random+twin", "rehearsal"]
+METHODS = ["none", "retry", "vlm", "vlm+rule", "random+twin", "rehearsal"]
 PLACE = {"table": "on the table", "on top of the obstacle": "on top of the obstacle"}
 GOOD_ENOUGH = 0.8  # below this, the twin looks for better fixes on its own
 ASK_BELOW = 0.3  # if even the best fix fails in most rehearsals, ask a person
@@ -101,6 +101,9 @@ def run(s: Scenario, method: str, vlm=None, max_fixes=2, hooks=None, k=6, check=
                 rnd["vlm"] = ans
             if method == "vlm":
                 fix = fixes[0]
+            elif method == "vlm+rule":  # the same clean-up rule the twin's own variations use
+                wrong = [c for c in COLORS if c != s.target and seen.get(c, {}).get("where") == f"{s.bin} bin"]
+                fix = {**fixes[0], "remove_first": wrong[0] if wrong else "none"}
             else:
                 t1 = time.time()
                 last = acts[-1]

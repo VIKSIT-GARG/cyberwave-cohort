@@ -1,203 +1,238 @@
 {
- "headline": "Results so far, from 25 of 75 failures",
- "summary": "Every way of recovering faced exactly the same failures. The comparison is still running, so these numbers will change.",
- "note": "The thin line on each bar is the 95% confidence interval.",
- "scenarios": 25,
+ "headline": "Rehearsing nearly halves the wrong moves on the real robot",
+ "summary": "We gave six ways of recovering the same 75 failures, with up to two tries each. Rehearsing the model's fixes recovered 63, about the same as following the model with one extra rule (61) or rehearsing random fixes (64). The difference is in the mistakes: 15 failed fixes on the robot instead of 27, and 2 damaged items instead of 6.",
+ "note": "The clean-up rule is: if a wrong item is in the bin, take it out first. The rehearsing robot already has that rule, so the row that includes it is the fair comparison. The thin line on each bar is the 95% confidence interval. Rehearsing also asked a person for help 6 times, which avoids some failed fixes. We picked failed fixes as the headline after seeing the results, so treat it as a finding to confirm.",
+ "scenarios": 75,
  "errors": 0,
  "methods": {
   "none": {
    "success": 0,
-   "n": 25,
+   "n": 75,
    "ci": [
     0,
-    0.13319649395317873
+    0.04872554590470005
    ],
    "by_cause": {
     "slippery": [
      0,
-     5
+     15
     ],
     "unbalanced": [
      0,
-     5
+     15
     ],
     "moved": [
      0,
-     5
+     15
     ],
     "blocked": [
      0,
-     6
+     15
     ],
     "wrong_item": [
      0,
-     4
+     15
     ]
    },
    "damaged": 0,
    "asked_human": 0,
-   "fixes_tried": 0,
+   "failed_fixes": 0,
    "wrongly_believes_done": 0
   },
   "retry": {
-   "success": 5,
-   "n": 25,
+   "success": 23,
+   "n": 75,
    "ci": [
-    0.08860454100652487,
-    0.3913133553653824
+    0.21386719822895706,
+    0.4183066795208602
    ],
    "by_cause": {
     "slippery": [
      0,
-     5
+     15
     ],
     "unbalanced": [
-     0,
-     5
+     4,
+     15
     ],
     "moved": [
-     4,
-     5
+     14,
+     15
     ],
     "blocked": [
-     1,
-     6
+     5,
+     15
     ],
     "wrong_item": [
      0,
-     4
+     15
     ]
    },
    "damaged": 0,
    "asked_human": 0,
-   "fixes_tried": 44,
-   "wrongly_believes_done": 3
+   "failed_fixes": 104,
+   "wrongly_believes_done": 5
   },
   "vlm": {
-   "success": 15,
-   "n": 25,
+   "success": 46,
+   "n": 75,
    "ci": [
-    0.40739127785127344,
-    0.7659694233580909
+    0.5001726873212743,
+    0.7154495222736602
    ],
    "by_cause": {
     "slippery": [
-     3,
-     5
+     9,
+     15
     ],
     "unbalanced": [
-     5,
-     5
+     15,
+     15
     ],
     "moved": [
-     4,
-     5
+     14,
+     15
     ],
     "blocked": [
-     3,
-     6
+     8,
+     15
     ],
     "wrong_item": [
      0,
-     4
+     15
     ]
    },
-   "damaged": 3,
+   "damaged": 7,
    "asked_human": 0,
-   "fixes_tried": 34,
-   "wrongly_believes_done": 5
+   "failed_fixes": 55,
+   "wrongly_believes_done": 13
   },
-  "random+twin": {
-   "success": 20,
-   "n": 25,
+  "vlm+rule": {
+   "success": 61,
+   "n": 75,
    "ci": [
-    0.6086866446346177,
-    0.9113954589934752
+    0.7107120474561753,
+    0.8854199437768794
    ],
    "by_cause": {
     "slippery": [
-     4,
-     5
+     9,
+     15
     ],
     "unbalanced": [
-     5,
-     5
+     15,
+     15
     ],
     "moved": [
-     4,
-     5
+     14,
+     15
     ],
     "blocked": [
-     3,
-     6
+     8,
+     15
     ],
     "wrong_item": [
-     4,
-     4
+     15,
+     15
+    ]
+   },
+   "damaged": 6,
+   "asked_human": 0,
+   "failed_fixes": 27,
+   "wrongly_believes_done": 10
+  },
+  "random+twin": {
+   "success": 64,
+   "n": 75,
+   "ci": [
+    0.7561502569307123,
+    0.9160836906299664
+   ],
+   "by_cause": {
+    "slippery": [
+     11,
+     15
+    ],
+    "unbalanced": [
+     15,
+     15
+    ],
+    "moved": [
+     13,
+     15
+    ],
+    "blocked": [
+     12,
+     15
+    ],
+    "wrong_item": [
+     13,
+     15
+    ]
+   },
+   "damaged": 5,
+   "asked_human": 1,
+   "failed_fixes": 24,
+   "wrongly_believes_done": 6
+  },
+  "rehearsal": {
+   "success": 63,
+   "n": 75,
+   "ci": [
+    0.7408308420225468,
+    0.9060357867622572
+   ],
+   "by_cause": {
+    "slippery": [
+     9,
+     15
+    ],
+    "unbalanced": [
+     14,
+     15
+    ],
+    "moved": [
+     14,
+     15
+    ],
+    "blocked": [
+     11,
+     15
+    ],
+    "wrong_item": [
+     15,
+     15
     ]
    },
    "damaged": 2,
-   "asked_human": 0,
-   "fixes_tried": 30,
-   "wrongly_believes_done": 3
-  },
-  "rehearsal": {
-   "success": 22,
-   "n": 25,
-   "ci": [
-    0.7004380781662651,
-    0.9583325864293191
-   ],
-   "by_cause": {
-    "slippery": [
-     4,
-     5
-    ],
-    "unbalanced": [
-     5,
-     5
-    ],
-    "moved": [
-     4,
-     5
-    ],
-    "blocked": [
-     5,
-     6
-    ],
-    "wrong_item": [
-     4,
-     4
-    ]
-   },
-   "damaged": 1,
-   "asked_human": 1,
-   "fixes_tried": 28,
-   "wrongly_believes_done": 1
+   "asked_human": 6,
+   "failed_fixes": 15,
+   "wrongly_believes_done": 4
   }
  },
  "diagnosis": {
-  "right": 15,
-  "n": 25,
+  "right": 50,
+  "n": 75,
   "confusion": {
    "moved": {
-    "moved": 5
+    "moved": 13,
+    "slippery": 2
    },
    "slippery": {
-    "slippery": 4,
+    "slippery": 14,
     "moved": 1
    },
    "blocked": {
-    "blocked": 4,
-    "moved": 2
+    "blocked": 12,
+    "moved": 3
    },
    "unbalanced": {
-    "moved": 4,
-    "slippery": 1
+    "moved": 9,
+    "slippery": 6
    },
    "wrong_item": {
-    "wrong_item": 2,
-    "moved": 2
+    "wrong_item": 11,
+    "moved": 4
    }
   }
  }

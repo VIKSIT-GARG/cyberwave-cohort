@@ -3,14 +3,15 @@ import { Stage } from "./stage.js";
 import { CAUSE, STEP, fixText, say } from "./words.js";
 const $ = (i) => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 const get = async (f) => (await fetch(`data/${f}`)).json();
-const NAMES = { none: "Give up", retry: "Look again and retry", vlm: "Do what the vision model says", "random+twin": "Rehearse random fixes", rehearsal: "Rehearse the model's fixes" };
+const NAMES = { none: "Give up", retry: "Look again and retry", vlm: "Do what the vision model says", "vlm+rule": "The same, plus a clean-up rule", "random+twin": "Rehearse random fixes", rehearsal: "Rehearse the model's fixes" };
 let stage, scenes = [], total = 0, loaded = null, shown = null;
 function card(s) {
   const c = $("card"); c.replaceChildren();
   if (s.title) c.append(el("h1", s.title)); if (s.h) { const h = el("h2", s.h); if (s.img) h.style.maxWidth = "11em"; c.append(h); }
   if (s.results) {
     const tb = el("table"), b = el("tbody");
-    for (const [k, v] of Object.entries(s.results.methods)) { const p = v.success / v.n, r = el("tr", null, k === "rehearsal" ? "ours" : ""), m = el("span", null, "meter"), i = el("i"), u = el("u"); i.style.width = `${100 * p}%`; u.style.left = `${100 * v.ci[0]}%`; u.style.width = `${100 * (v.ci[1] - v.ci[0])}%`; m.append(i, u); const d = el("td"); d.append(m); r.append(el("th", NAMES[k]), d, el("td", `${v.success} of ${v.n}`)); b.append(r); }
+    for (const [k, v] of Object.entries(s.results.methods)) { const p = v.success / v.n, r = el("tr", null, k === "rehearsal" ? "ours" : ""), m = el("span", null, "meter"), i = el("i"), u = el("u"); i.style.width = `${100 * p}%`; u.style.left = `${100 * v.ci[0]}%`; u.style.width = `${100 * (v.ci[1] - v.ci[0])}%`; m.append(i, u); const d = el("td"); d.append(m); r.append(el("th", NAMES[k]), d, el("td", `${v.success} of ${v.n}`), el("td", v.failed_fixes)); b.append(r); }
+    const hd = el("thead"), hr = el("tr"); ["After a failure, the robot can", "Recovered", "", "Failed fixes on the robot"].forEach((x) => hr.append(el("th", x))); hd.append(hr); tb.append(hd);
     tb.append(b); c.append(tb);
   }
   (s.p || []).forEach((x) => { const p = el("p", x); if (s.img) p.style.maxWidth = "19.5em"; c.append(p); });

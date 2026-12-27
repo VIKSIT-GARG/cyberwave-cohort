@@ -73,7 +73,31 @@ Cyberwave can export that environment to MuJoCo. `python scripts/demo.py --compa
 
 ## Results
 
-The comparison is still running. Numbers will appear here when it finishes.
+**Rehearsing nearly halves the wrong moves on the real robot (15 instead of 27), while recovering about as often as the best alternatives.**
+
+Every method faced the same 75 failures (15 of each kind) and could try up to two fixes. "Failed fixes" counts fixes done on the robot that did not solve the problem.
+
+| Method | Recovered | 95% interval | slippery | unbalanced | moved | blocked | wrong_item | Failed fixes on the robot | Items damaged | Asked a person |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Give up | 0/75 (0%) | 0% to 5% | 0/15 | 0/15 | 0/15 | 0/15 | 0/15 | 0 | 0 | 0 |
+| Look again and retry | 23/75 (31%) | 21% to 42% | 0/15 | 4/15 | 14/15 | 5/15 | 0/15 | 104 | 0 | 0 |
+| Do what the vision model says | 46/75 (61%) | 50% to 72% | 9/15 | 15/15 | 14/15 | 8/15 | 0/15 | 55 | 7 | 0 |
+| The same, plus a clean-up rule | 61/75 (81%) | 71% to 89% | 9/15 | 15/15 | 14/15 | 8/15 | 15/15 | 27 | 6 | 0 |
+| Rehearse random fixes | 64/75 (85%) | 76% to 92% | 11/15 | 15/15 | 13/15 | 12/15 | 13/15 | 24 | 5 | 1 |
+| **Rehearse the model's fixes** | 63/75 (84%) | 74% to 91% | 9/15 | 14/15 | 14/15 | 11/15 | 15/15 | 15 | 2 | 6 |
+
+The clean-up rule is: if a wrong item is in the bin, take it out first. The rehearsing robot already has that rule, so the row that includes it is the fair comparison.
+
+What we learned:
+
+- **Checking beats repeating.** Retrying recovered 23 of 75. Rehearsing recovered 63.
+- **Rehearsing did not recover more often than the model with the clean-up rule** (63 against 61, a tie). It did make fewer mistakes: 15 failed fixes against 27, and 2 damaged items against 6. In 7 failures the model's approach did a bad fix and rehearsal did not; the reverse never happened (sign test, p = 0.016). We chose this measure after seeing the results, and asking a person 6 times also avoids some failed fixes, so it should be confirmed on new runs.
+- **The vision model's ideas were no better than random ones, once rehearsed** (63 against 64). Rehearsal does most of the work.
+- **The diagnosis was right in 50 of 75 cases.** All 15 unbalanced items were misjudged, and 14 of them were still fixed.
+- **Slippery items remain hard:** 9 of 15.
+- Rehearsing takes about 36 seconds per round on one CPU core that was shared with the vision model.
+
+The vision model was Qwen3-VL-4B (4-bit), running on a CPU. A stronger model may give better ideas. The first attempt had to fail, and the camera had to notice, for a case to count: see `results/local.selection.json`. In 5 blocked-bin cases the camera wrongly reported success, and those were left out. Raw results: `results/local.jsonl`.
 
 ## What is real and what is not
 

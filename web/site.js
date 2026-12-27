@@ -47,17 +47,17 @@ async function choose(name) {
   [...$("pick").children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === name));
   ep = null; const e = await get(name); stage.load(e); t = 0; shown = ""; bar(); fit(); ep = e; stage.orbit = { yaw: 0, pitch: 0 }; dirty = true;
 }
-const NAMES = { none: "Give up", retry: "Look again and retry", vlm: "Do what the vision model says", "random+twin": "Rehearse random fixes", rehearsal: "Rehearse the model's fixes" };
+const NAMES = { none: "Give up", retry: "Look again and retry", vlm: "Do what the vision model says", "vlm+rule": "The same, plus a clean-up rule", "random+twin": "Rehearse random fixes", rehearsal: "Rehearse the model's fixes" };
 function results(r) {
   const box = $("results"), m = r.methods, pct = (x) => `${Math.round(100 * x)}%`;
   box.append(el("h2", r.headline), el("p", r.summary));
-  const tb = el("table"), h = el("thead"), hr = el("tr"); ["After a failure, the robot can", "Recovered", "", ...Object.values(CAUSE), "Damaged", "Asked a person"].forEach((x) => hr.append(el("th", x))); h.append(hr);
+  const tb = el("table"), h = el("thead"), hr = el("tr"); ["After a failure, the robot can", "Recovered", "", ...Object.values(CAUSE), "Failed fixes", "Damaged", "Asked a person"].forEach((x) => hr.append(el("th", x))); h.append(hr);
   const b = el("tbody");
   for (const [k, v] of Object.entries(m)) {
     const tr = el("tr", null, k === "rehearsal" ? "ours" : ""), p = v.success / v.n, me = el("span", null, "meter"), i = el("i"), u = el("u");
     i.style.width = pct(p); u.style.left = pct(v.ci[0]); u.style.width = pct(v.ci[1] - v.ci[0]); me.append(i, u);
     const td = el("td"); td.append(me); tr.append(el("th", NAMES[k]), td, el("td", `${v.success} of ${v.n}`));
-    for (const c of Object.keys(CAUSE)) tr.append(el("td", v.by_cause[c].join("/"))); tr.append(el("td", v.damaged), el("td", v.asked_human)); b.append(tr);
+    for (const c of Object.keys(CAUSE)) tr.append(el("td", v.by_cause[c].join("/"))); tr.append(el("td", v.failed_fixes), el("td", v.damaged), el("td", v.asked_human)); b.append(tr);
   }
   tb.append(h, b); const s = el("div", null, "scroll"); s.append(tb); box.append(s, el("p", r.note));
 }
