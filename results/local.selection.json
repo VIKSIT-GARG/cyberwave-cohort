@@ -1,0 +1,32 @@
+{
+ "slippery": {
+  "tried": 39,
+  "failed_and_noticed": 32,
+  "failed_unnoticed": 0,
+  "used": 15
+ },
+ "unbalanced": {
+  "tried": 39,
+  "failed_and_noticed": 18,
+  "failed_unnoticed": 0,
+  "used": 15
+ },
+ "moved": {
+  "tried": 39,
+  "failed_and_noticed": 27,
+  "failed_unnoticed": 0,
+  "used": 15
+ },
+ "blocked": {
+  "tried": 39,
+  "failed_and_noticed": 28,
+  "failed_unnoticed": 0,
+  "used": 15
+ },
+ "wrong_item": {
+  "tried": 39,
+  "failed_and_noticed": 39,
+  "failed_unnoticed": 0,
+  "used": 15
+ }
+}
