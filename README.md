@@ -6,7 +6,8 @@ When a pick goes wrong, most robots stop or repeat the same mistake. This SO-101
 
 ![Twenty-four digital twins practising four fixes](docs/img/rehearse.jpg)
 
-- **Watch it:** open `docs/index.html` through a web server (see below) for an interactive 3D replay.
+- **Demo video (2 min 36 s):** [docs/demo.mp4](docs/demo.mp4)
+- **Interactive 3D replay:** open `docs/index.html` through a web server ([how](#run-it)), or on GitHub Pages if it is turned on.
 - **Results:** [see the comparison](#results), including where rehearsal does *not* help.
 
 ## How it works
@@ -29,7 +30,7 @@ Needs Python 3.11 or newer.
 pip install -r requirements.txt
 ```
 
-Watch the recorded runs in your browser at http://localhost:8000:
+Watch the recorded runs in your browser. Start this, then open http://localhost:8000:
 
 ```bash
 python -m http.server 8000 --directory docs
@@ -117,7 +118,7 @@ python scripts/benchmark.py run --per-cause 15 --backend local --out results/min
 python scripts/benchmark.py table results/mine.jsonl
 ```
 
-The benchmark can be stopped and restarted; it skips finished runs. Rebuild the web page with `npm install && npm run build` in `web/`.
+The benchmark can be stopped and restarted; it skips finished runs. Rebuild the web page with `npm install && npm run build` in `web/`. `web/film.mjs` renders the video.
 
 ## Credits
 

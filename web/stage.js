@@ -43,7 +43,7 @@ export class Stage {
     this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(BENCH);
-    this.scene.fog = new THREE.Fog(BENCH, 6, 13);
+    this.scene.fog = new THREE.Fog(BENCH, 11, 26);
     this.cam = new THREE.PerspectiveCamera(32, 1, 0.05, 40);
     this.cam.up.set(0, 0, 1);
     this.orbit = { yaw: 0, pitch: 0 };
@@ -152,8 +152,8 @@ export class Stage {
     const wide = this.cam.aspect;
     const pull = wide < 1 ? 1.75 : wide < 1.5 ? 1.2 : 1.08;
     if (seg.kind === "rehearse" || seg.kind === "choose") {
-      const seen = seg.kind === "choose" ? cols : Math.min(cols, seg.c0 + 4), half = seen > 4 ? 1.35 : 1;
-      return { p: [2.35 * half * pull, 0, 3.0 * half * pull], q: [-2.0 - 0.5 * (half - 1), 0, -0.1], y: 0 };
+      const seen = seg.kind === "choose" ? cols : Math.min(cols, seg.c0 + 4), half = seen > 4 ? 1.9 : 1;
+      return { p: [2.35 * half * pull, 0.45 * (half - 1), 3.0 * half * pull], q: [-2.0 - 0.7 * (half - 1), 0.45 * (half - 1), -0.1], y: 0 };
     }
     const near = { act: [0.98, -0.62, 0.62], notice: [0.74, -0.42, 0.42], understand: [0.92, -0.5, 0.6], correct: [0.98, -0.62, 0.62], done: [0.86, -0.5, 0.6] }[seg.kind];
     return { p: near.map((v) => v * pull), q: [0.1, 0, 0.06], y: 0 };
