@@ -1,0 +1,10 @@
+{
+ "train_episodes": 180,
+ "test_episodes": 60,
+ "grips_lost": 19,
+ "caught": 17,
+ "grips_kept": 41,
+ "false_alarms": 0,
+ "latency_us_this_cpu": 15.6,
+ "size_kb": 25.7
+}
