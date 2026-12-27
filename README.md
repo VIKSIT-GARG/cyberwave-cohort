@@ -71,7 +71,9 @@ python scripts/demo.py slippery --mirror
 
 Cyberwave can export that environment to MuJoCo. `python scripts/demo.py --compare` checks that its arm is the same as the one simulated here: over 200 random poses the two differ by 0.54 mm on average and 1.48 mm at most.
 
-RESULTS_HERE
+## Results
+
+The comparison is still running. Numbers will appear here when it finishes.
 
 ## What is real and what is not
 
